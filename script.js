@@ -10,11 +10,13 @@ const journeyTitle = document.querySelector(".journey-title");
 const chapterPanels = Array.from(document.querySelectorAll("#chapter-panels > .chapter"));
 const chapterTriggers = Array.from(document.querySelectorAll("[data-chapter-target]"));
 const chapterStageTools = document.querySelector("#chapter-stage-tools");
+const chapterStageToolsBottom = document.querySelector("#chapter-stage-tools-bottom");
 const chapterStatus = document.querySelector("#chapter-status");
 const chapterIndex = document.querySelector("#chapters");
-const chapterBackButton = document.querySelector("#chapter-back");
+const chapterBackButtons = Array.from(document.querySelectorAll(".chapter-back"));
 const pageRegions = Array.from(document.querySelectorAll("header, main, footer"));
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let activeChapterTrigger = null;
 
 document.body.classList.add("intro-active");
 pageRegions.forEach((region) => { region.inert = true; });
@@ -190,10 +192,11 @@ const setActiveChapter = (chapterId, shouldScroll = true) => {
     trigger.setAttribute("aria-expanded", String(trigger.dataset.chapterTarget === activePanel?.id));
   });
   chapterStageTools.hidden = !activePanel;
+  chapterStageToolsBottom.hidden = !activePanel;
 
   if (activePanel) {
-    const trigger = chapterTriggers.find((item) => item.dataset.chapterTarget === activePanel.id);
-    const title = trigger?.querySelector("strong")?.textContent;
+    activeChapterTrigger = chapterTriggers.find((item) => item.dataset.chapterTarget === activePanel.id);
+    const title = activeChapterTrigger?.querySelector("strong")?.textContent;
     chapterStatus.textContent = title ? `Now exploring: ${title}` : "Chapter opened.";
     const heading = activePanel.querySelector(".chapter-heading h2");
     heading.setAttribute("tabindex", "-1");
@@ -203,9 +206,15 @@ const setActiveChapter = (chapterId, shouldScroll = true) => {
   }
 
   if (shouldScroll) {
-    const destination = activePanel ? chapterStageTools : chapterIndex;
+    const returnTrigger = activePanel ? null : activeChapterTrigger;
+    const destination = activePanel ? chapterStageTools : returnTrigger || chapterIndex;
     window.requestAnimationFrame(() => {
-      destination.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      destination.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        block: returnTrigger ? "center" : "start"
+      });
+      returnTrigger?.focus({ preventScroll: true });
+      if (returnTrigger) activeChapterTrigger = null;
     });
   }
 };
@@ -214,12 +223,11 @@ chapterTriggers.forEach((trigger) => {
   trigger.addEventListener("click", () => setActiveChapter(trigger.dataset.chapterTarget));
 });
 
-chapterBackButton.addEventListener("click", () => {
-  const activePanel = chapterPanels.find((panel) => !panel.hidden);
-  if (!activePanel) return;
-  const activeTrigger = chapterTriggers.find((trigger) => trigger.dataset.chapterTarget === activePanel.id);
-  setActiveChapter(activePanel.id);
-  activeTrigger?.focus({ preventScroll: true });
+chapterBackButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const activePanel = chapterPanels.find((panel) => !panel.hidden);
+    if (activePanel) setActiveChapter(activePanel.id);
+  });
 });
 
 const navWrap = document.querySelector(".nav-wrap");

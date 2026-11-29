@@ -503,6 +503,7 @@ body {
   scroll-margin-top: 105px;
 }
 .chapter-stage-tools[hidden] { display: none; }
+.chapter-stage-tools--bottom { justify-content: flex-end; padding: 0 28px 32px; }
 .chapter-stage-tools p {
   margin: 0;
   color: var(--muted);
@@ -1786,6 +1787,7 @@ body.intro-active { overflow: hidden; }
   .chapter-picker-arrow { display: none; }
   .chapter-panels > .chapter { padding-top: 54px; }
   .chapter-stage-tools { gap: 12px; padding: 20px 20px 0; }
+  .chapter-stage-tools--bottom { padding: 0 20px 24px; }
   .chapter-stage-tools p { font-size: 8px; letter-spacing: .08em; }
   .chapter-back { padding: 9px 10px; font-size: 8px; }
 }
