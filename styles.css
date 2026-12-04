@@ -376,7 +376,23 @@ body {
 .digital-layout { padding-top: 55px; }
 
 .future-section { max-width: none; background: #dcd5ca; }
-.future-section .chapter-heading, .future-section .wide-reflection { max-width: 1184px; margin-left: auto; margin-right: auto; }
+.future-section .chapter-heading, .future-section .future-vision-board, .future-section .wide-reflection { max-width: 1184px; margin-left: auto; margin-right: auto; }
+.future-vision-board { margin-top: 55px; }
+.future-vision-board img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 22px 65px rgba(0, 0, 0, .2);
+}
+.future-vision-board figcaption {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
 .future-section .wide-reflection {
   border-left: 2px solid rgba(53, 215, 255, .55);
   background:
