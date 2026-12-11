@@ -1702,18 +1702,6 @@ body.intro-active { overflow: hidden; }
     radial-gradient(ellipse at 100% 0, rgba(53, 142, 255, .12), transparent 42%),
     linear-gradient(145deg, #142239, #0b1421);
 }
-.psychology-card::before {
-  position: absolute;
-  top: -50px;
-  right: 15px;
-  content: "04";
-  color: rgba(113, 170, 255, .055);
-  font-size: clamp(130px, 22vw, 230px);
-  font-weight: 800;
-  letter-spacing: -.1em;
-  line-height: 1;
-  pointer-events: none;
-}
 .psychology-card > * { position: relative; }
 .psychology-card .psychology-kicker {
   display: flex;
