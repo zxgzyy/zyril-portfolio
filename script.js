@@ -14,6 +14,7 @@ const chapterStageToolsBottom = document.querySelector("#chapter-stage-tools-bot
 const chapterStatus = document.querySelector("#chapter-status");
 const chapterIndex = document.querySelector("#chapters");
 const chapterBackButtons = Array.from(document.querySelectorAll(".chapter-back"));
+const chapterNextButton = document.querySelector("#chapter-next");
 const pageRegions = Array.from(document.querySelectorAll("header, main, footer"));
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let activeChapterTrigger = null;
@@ -193,6 +194,7 @@ const setActiveChapter = (chapterId, shouldScroll = true) => {
   });
   chapterStageTools.hidden = !activePanel;
   chapterStageToolsBottom.hidden = !activePanel;
+  chapterNextButton.hidden = !activePanel || chapterPanels.indexOf(activePanel) === chapterPanels.length - 1;
 
   if (activePanel) {
     activeChapterTrigger = chapterTriggers.find((item) => item.dataset.chapterTarget === activePanel.id);
@@ -228,6 +230,12 @@ chapterBackButtons.forEach((button) => {
     const activePanel = chapterPanels.find((panel) => !panel.hidden);
     if (activePanel) setActiveChapter(activePanel.id);
   });
+});
+
+chapterNextButton.addEventListener("click", () => {
+  const activePanel = chapterPanels.find((panel) => !panel.hidden);
+  const nextPanel = activePanel && chapterPanels[chapterPanels.indexOf(activePanel) + 1];
+  if (nextPanel) setActiveChapter(nextPanel.id);
 });
 
 const navWrap = document.querySelector(".nav-wrap");
@@ -272,6 +280,7 @@ document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe
 
 const portraitFrame = document.querySelector("#portrait-frame");
 const idRig = document.querySelector("#id-rig");
+const idAutoSwing = document.querySelector("#id-auto-swing");
 
 const idPose = { angle: 0, angularVelocity: 0, twist: 0, twistVelocity: 0 };
 let idDrag = null;
@@ -290,6 +299,7 @@ const settleId = () => {
     idRig.style.transform = "";
     portraitFrame.style.transform = "";
     idRig.classList.remove("is-swinging");
+    idAutoSwing.classList.remove("is-paused");
     idSpringFrame = 0;
     return;
   }
@@ -321,6 +331,7 @@ const settleId = () => {
       idRig.style.transform = "";
       portraitFrame.style.transform = "";
       idRig.classList.remove("is-swinging");
+      idAutoSwing.classList.remove("is-paused");
       idSpringFrame = 0;
       return;
     }
@@ -337,6 +348,7 @@ portraitFrame.addEventListener("pointerdown", (event) => {
   if (idSpringFrame) window.cancelAnimationFrame(idSpringFrame);
   idSpringFrame = 0;
   idRig.classList.remove("is-swinging");
+  idAutoSwing.classList.add("is-paused");
   const rect = portraitFrame.getBoundingClientRect();
   const normalizedX = clamp((event.clientX - rect.left) / rect.width - 0.5, -0.5, 0.5);
   idDrag = {

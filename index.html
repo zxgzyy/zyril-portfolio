@@ -9,6 +9,597 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261204-future-vision-board-1">
+  <style>
+    .reflection-question {
+      padding: 18px 22px;
+      border: 1px solid rgba(53, 215, 255, .55);
+      border-left: 4px solid var(--lime);
+      border-radius: 6px;
+      background: rgba(53, 215, 255, .14);
+    }
+
+    .reflection-question strong {
+      color: var(--ink);
+    }
+
+    .philosophical-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+      align-items: start;
+      gap: clamp(24px, 4vw, 56px);
+      max-width: 1120px;
+      margin: 55px auto 0;
+    }
+
+    .locke-portrait {
+      position: relative;
+      grid-column: 2;
+      width: min(100%, 320px);
+      margin: 18px 0 0;
+      padding: 12px;
+      border: 5px double #c6a45e;
+      background: linear-gradient(145deg, #302319, #654a25 48%, #261b13);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, .4), inset 0 0 0 3px #241a12;
+      color: #ead7a8;
+    }
+
+    .locke-portrait::before {
+      position: absolute;
+      z-index: 2;
+      inset: 7px;
+      border: 1px solid rgba(236, 206, 135, .7);
+      content: "";
+      pointer-events: none;
+    }
+
+    .locke-portrait img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 415 / 480;
+      border: 2px solid #5b411f;
+      object-fit: cover;
+    }
+
+    .locke-portrait figcaption {
+      padding: 13px 6px 3px;
+      font-family: var(--serif);
+      font-size: 15px;
+      letter-spacing: .06em;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .philosophical-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .locke-portrait {
+        grid-column: 1;
+        justify-self: center;
+        width: min(78%, 320px);
+        margin-top: 0;
+      }
+    }
+
+    .identity-section > .reflection-question {
+      max-width: 860px;
+      margin: 32px auto;
+    }
+
+    .who-scrapbook {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(340px, 1.5fr) minmax(0, .8fr);
+      align-items: center;
+      gap: clamp(16px, 2.4vw, 36px);
+      max-width: 1184px;
+      margin: 42px auto 0;
+      padding: 10px 24px 36px;
+    }
+
+    .scrapbook-note {
+      position: relative;
+      z-index: 1;
+      grid-column: 2;
+      grid-row: 1;
+      padding: clamp(28px, 4vw, 44px);
+      border: 1px solid rgba(23, 21, 31, .12);
+      background: #f4f0e8;
+      box-shadow: 12px 16px 0 rgba(53, 215, 255, .12), 0 24px 55px rgba(0, 0, 0, .24);
+      color: #17151f;
+      transform: rotate(1deg);
+    }
+
+    .scrapbook-note::before,
+    .scrapbook-photo::before {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      width: 76px;
+      height: 22px;
+      background: rgba(235, 159, 190, .7);
+      content: "";
+      transform: translateX(-50%) rotate(-4deg);
+    }
+
+    .scrapbook-note .eyebrow {
+      margin-bottom: 12px;
+      color: #806273;
+    }
+
+    .scrapbook-note h3 {
+      margin: 0 0 18px;
+      font-family: var(--sans);
+      font-size: clamp(30px, 3vw, 42px);
+      line-height: 1;
+    }
+
+    .scrapbook-note > p:last-child {
+      margin: 0;
+      color: rgba(23, 21, 31, .78);
+      line-height: 1.9;
+    }
+
+    .scrapbook-photo {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      padding: 10px 10px 14px;
+      border: 1px solid rgba(23, 21, 31, .12);
+      background: #fffaf2;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, .26);
+    }
+
+    .scrapbook-photo img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .scrapbook-photo--quote {
+      grid-column: 1;
+      grid-row: 1;
+      transform: rotate(-5deg) translateY(-24px);
+    }
+
+    .scrapbook-photo--quote img {
+      aspect-ratio: 736 / 631;
+    }
+
+    .scrapbook-photo--selfie {
+      grid-column: 3;
+      grid-row: 1;
+      transform: rotate(5deg) translateY(34px);
+    }
+
+    .scrapbook-photo--selfie img {
+      aspect-ratio: 3 / 4;
+    }
+
+    .scrapbook-photo--dance {
+      grid-column: 2;
+      grid-row: 2;
+      width: min(440px, 100%);
+      justify-self: center;
+      transform: rotate(-2.5deg) translateY(-12px);
+    }
+
+    .scrapbook-photo--dance img {
+      aspect-ratio: 1079 / 768;
+    }
+
+    .scrapbook-photo--outdoors {
+      grid-column: 1;
+      grid-row: 2;
+      transform: rotate(3deg) translateY(-18px);
+    }
+
+    .scrapbook-photo--outdoors img {
+      aspect-ratio: 4 / 3;
+    }
+
+    .scrapbook-photo--graduation {
+      grid-column: 3;
+      grid-row: 2;
+      transform: rotate(4deg) translateY(16px);
+    }
+
+    .scrapbook-photo--graduation img {
+      aspect-ratio: 3 / 4;
+    }
+
+    .scrapbook-photo figcaption {
+      padding-top: 10px;
+      color: #39313c;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .scrapbook-sticker {
+      position: absolute;
+      z-index: 3;
+      top: 8%;
+      right: 23%;
+      padding: 10px 14px;
+      background: var(--lime);
+      color: #17151f;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      transform: rotate(7deg);
+    }
+
+    @media (max-width: 700px) {
+      .who-scrapbook {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 20px 14px;
+        padding: 10px 8px 30px;
+      }
+
+      .scrapbook-note {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        transform: rotate(.5deg);
+      }
+
+      .scrapbook-photo--quote {
+        grid-column: 1;
+        grid-row: 2;
+        transform: rotate(-4deg);
+      }
+
+      .scrapbook-photo--selfie {
+        grid-column: 2;
+        grid-row: 2;
+        transform: rotate(4deg) translateY(18px);
+      }
+
+      .scrapbook-photo--outdoors {
+        grid-column: 1;
+        grid-row: 3;
+        transform: rotate(-3deg);
+      }
+
+      .scrapbook-photo--graduation {
+        grid-column: 2;
+        grid-row: 3;
+        transform: rotate(3deg) translateY(18px);
+      }
+
+      .scrapbook-photo--dance {
+        grid-column: 1 / -1;
+        grid-row: 4;
+        width: min(440px, 92%);
+        transform: rotate(-2deg);
+      }
+
+      .scrapbook-sticker {
+        top: 64%;
+        right: 8%;
+      }
+    }
+
+    .physical-scrapbook {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 2.2fr) minmax(0, .8fr);
+      align-items: start;
+      gap: clamp(16px, 2.2vw, 32px);
+      max-width: 1240px;
+      margin: 55px auto 0;
+    }
+
+    .physical-scrapbook-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .physical-scrapbook-side--left {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .physical-scrapbook-side--right {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .physical-scrapbook .physical-essay {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+    }
+
+    .scrapbook-photo-card {
+      position: relative;
+      width: min(100%, 240px);
+      margin: 0;
+      padding: 9px 9px 13px;
+      border: 1px solid rgba(23, 21, 31, .12);
+      background: #fffaf2;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, .26);
+    }
+
+    .scrapbook-photo-card::before {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      width: 64px;
+      height: 19px;
+      background: rgba(235, 159, 190, .72);
+      content: "";
+      transform: translateX(-50%) rotate(-4deg);
+    }
+
+    .scrapbook-photo-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .scrapbook-photo-card figcaption {
+      padding-top: 9px;
+      color: #39313c;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .physical-scrapbook-side--left .scrapbook-photo-card:nth-child(odd) {
+      transform: rotate(-3deg) translateX(-5px);
+    }
+
+    .physical-scrapbook-side--left .scrapbook-photo-card:nth-child(even) {
+      transform: rotate(2.5deg) translateX(5px);
+    }
+
+    .physical-scrapbook-side--right .scrapbook-photo-card:nth-child(odd) {
+      transform: rotate(3deg) translateX(5px);
+    }
+
+    .physical-scrapbook-side--right .scrapbook-photo-card:nth-child(even) {
+      transform: rotate(-2.5deg) translateX(-5px);
+    }
+
+    @media (max-width: 700px) {
+      .physical-scrapbook {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+      }
+
+      .physical-scrapbook .physical-essay {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .physical-scrapbook-side {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 14px;
+      }
+
+      .physical-scrapbook-side--left {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .physical-scrapbook-side--right {
+        grid-column: 1;
+        grid-row: 3;
+      }
+
+      .scrapbook-photo-card {
+        width: min(100%, 240px);
+        justify-self: center;
+      }
+    }
+
+    .sociological-scrapbook {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 2.2fr) minmax(0, .8fr);
+      align-items: start;
+      gap: clamp(16px, 2.2vw, 32px);
+      max-width: 1240px;
+      margin: 55px auto 0;
+    }
+
+    .sociological-reflection {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+    }
+
+    .sociological-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      min-width: 0;
+    }
+
+    .sociological-side--left {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .sociological-side--right {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .sociological-side--left .scrapbook-photo-card:nth-child(odd),
+    .sociological-side--left .scrapbook-photo-card:nth-child(odd).reveal.visible {
+      transform: rotate(-3deg) translateX(-5px);
+    }
+
+    .sociological-side--left .scrapbook-photo-card:nth-child(even),
+    .sociological-side--left .scrapbook-photo-card:nth-child(even).reveal.visible {
+      transform: rotate(2.5deg) translateX(5px);
+    }
+
+    .sociological-side--right .scrapbook-photo-card:nth-child(odd),
+    .sociological-side--right .scrapbook-photo-card:nth-child(odd).reveal.visible {
+      transform: rotate(3deg) translateX(5px);
+    }
+
+    .sociological-side--right .scrapbook-photo-card:nth-child(even),
+    .sociological-side--right .scrapbook-photo-card:nth-child(even).reveal.visible {
+      transform: rotate(-2.5deg) translateX(-5px);
+    }
+
+    @media (max-width: 700px) {
+      .sociological-scrapbook {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+      }
+
+      .sociological-reflection {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .sociological-side {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 14px;
+      }
+
+      .sociological-side--left {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .sociological-side--right {
+        grid-column: 1;
+        grid-row: 3;
+      }
+
+      .sociological-side .scrapbook-photo-card {
+        width: min(100%, 240px);
+        justify-self: center;
+      }
+    }
+
+    .digital-scrapbook {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 2.2fr) minmax(0, .8fr);
+      align-items: start;
+      gap: clamp(16px, 2.2vw, 32px);
+      max-width: 1240px;
+      margin: 55px auto 0;
+    }
+
+    .digital-scrapbook .digital-reflection {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+    }
+
+    .digital-scrapbook-photo--left {
+      grid-column: 1;
+      grid-row: 1;
+      margin-top: 38px;
+      transform: rotate(-4deg) translateX(-5px);
+    }
+
+    .digital-scrapbook-photo--right {
+      grid-column: 3;
+      grid-row: 1;
+      margin-top: 96px;
+      transform: rotate(3deg) translateX(5px);
+    }
+
+    .digital-scrapbook-star {
+      position: absolute;
+      z-index: 4;
+      color: #ffd166;
+      font-size: clamp(22px, 2.6vw, 36px);
+      line-height: 1;
+      pointer-events: none;
+      text-shadow: 0 0 16px rgba(255, 209, 102, .5);
+    }
+
+    .digital-scrapbook-star--left-top {
+      top: 2%;
+      left: 18%;
+      transform: rotate(-12deg);
+    }
+
+    .digital-scrapbook-star--left-bottom {
+      top: 58%;
+      left: 1%;
+      color: var(--coral);
+      font-size: 26px;
+    }
+
+    .digital-scrapbook-star--right-top {
+      top: 10%;
+      right: 17%;
+      font-size: 28px;
+      transform: rotate(10deg);
+    }
+
+    .digital-scrapbook-star--right-bottom {
+      right: 1%;
+      bottom: 4%;
+      font-size: 30px;
+    }
+
+    @media (max-width: 700px) {
+      .digital-scrapbook {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 14px;
+      }
+
+      .digital-scrapbook .digital-reflection {
+        grid-column: 1 / -1;
+        grid-row: 1;
+      }
+
+      .digital-scrapbook-photo--left {
+        grid-column: 1;
+        grid-row: 2;
+        margin-top: 0;
+        transform: rotate(-3deg);
+      }
+
+      .digital-scrapbook-photo--right {
+        grid-column: 2;
+        grid-row: 2;
+        margin-top: 18px;
+        transform: rotate(3deg);
+      }
+
+      .digital-scrapbook-star--left-top {
+        top: 70%;
+        left: 2%;
+      }
+
+      .digital-scrapbook-star--left-bottom {
+        top: auto;
+        bottom: 4%;
+        left: 42%;
+      }
+
+      .digital-scrapbook-star--right-top {
+        top: 68%;
+        right: 40%;
+      }
+
+      .digital-scrapbook-star--right-bottom {
+        right: 2%;
+        bottom: 12%;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="startup-screen is-waiting" role="dialog" aria-modal="true" aria-label="Portfolio startup" aria-hidden="true">
@@ -33,30 +624,44 @@
     <span class="startup-coordinates">ZYRIL JASFER S. MALDIZA BSIT 1B / UTS</span>
   </div>
   <div class="power-screen" id="power-screen" role="dialog" aria-modal="true" aria-labelledby="power-title">
+    <div class="power-face-collage" aria-hidden="true">
+      <img src="assets/physical-self-01.jpg" alt="">
+      <img src="assets/who-am-i-photo-01.jpg" alt="">
+      <img src="assets/physical-self-02.jpg" alt="">
+      <img src="assets/who-am-i-dancesport.jpg" alt="">
+      <img src="assets/power-screen-portrait.jpg" alt="">
+      <img src="assets/physical-self-03.jpg" alt="">
+      <img src="assets/physical-self-05.jpg" alt="">
+      <img src="assets/who-am-i-photo-02.jpg" alt="">
+      <img src="assets/physical-self-06.jpg" alt="">
+      <img src="assets/physical-self-07.jpg" alt="">
+    </div>
     <div class="power-screen-inner">
-      <p class="power-kicker">Portfolio system <span>·</span> offline</p>
-      <h1 id="power-title">Ready to meet<br><em>who I am?</em></h1>
-      <p class="power-description">Power on to begin my journey of self-discovery.</p>
-      <div class="power-control">
-        <svg class="power-arcs" viewBox="0 0 320 320" aria-hidden="true">
-          <path class="power-arc" d="M160 12 171 36 157 54 174 75 164 96 184 116 171 138 194 160"></path>
-          <path class="power-arc" d="M308 160 282 171 264 155 243 176 221 165 200 185 178 172"></path>
-          <path class="power-arc" d="M160 308 149 282 165 263 145 242 156 219 137 199 151 177"></path>
-          <path class="power-arc" d="M12 160 38 149 56 165 77 144 99 155 120 135 142 149"></path>
-          <path class="power-arc" d="M50 50 76 63 72 83 99 92 101 115 126 124"></path>
-          <path class="power-arc" d="M270 50 245 65 249 85 222 94 220 117 195 126"></path>
-          <path class="power-arc" d="M50 270 76 256 72 236 99 227 101 204 126 195"></path>
-          <path class="power-arc" d="M270 270 245 255 249 235 222 226 220 203 195 194"></path>
-        </svg>
-        <button class="power-button" id="power-button" type="button" aria-label="Power on the portfolio">
-          <svg viewBox="0 0 48 48" aria-hidden="true">
-            <path d="M24 5v17"></path>
-            <path d="M13.5 12.5a17 17 0 1 0 21 0"></path>
+      <div class="power-screen-copy">
+        <p class="power-kicker">Portfolio system <span>·</span> offline</p>
+        <h1 id="power-title">Ready to meet<br><em>who I am?</em></h1>
+        <p class="power-description">Power on to begin my journey of self-discovery.</p>
+        <div class="power-control">
+          <svg class="power-arcs" viewBox="0 0 320 320" aria-hidden="true">
+            <path class="power-arc" d="M160 12 171 36 157 54 174 75 164 96 184 116 171 138 194 160"></path>
+            <path class="power-arc" d="M308 160 282 171 264 155 243 176 221 165 200 185 178 172"></path>
+            <path class="power-arc" d="M160 308 149 282 165 263 145 242 156 219 137 199 151 177"></path>
+            <path class="power-arc" d="M12 160 38 149 56 165 77 144 99 155 120 135 142 149"></path>
+            <path class="power-arc" d="M50 50 76 63 72 83 99 92 101 115 126 124"></path>
+            <path class="power-arc" d="M270 50 245 65 249 85 222 94 220 117 195 126"></path>
+            <path class="power-arc" d="M50 270 76 256 72 236 99 227 101 204 126 195"></path>
+            <path class="power-arc" d="M270 270 245 255 249 235 222 226 220 203 195 194"></path>
           </svg>
-          <span>POWER ON</span>
-        </button>
+          <button class="power-button" id="power-button" type="button" aria-label="Power on the portfolio">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 5v17"></path>
+              <path d="M13.5 12.5a17 17 0 1 0 21 0"></path>
+            </svg>
+            <span>POWER ON</span>
+          </button>
+        </div>
+        <p class="power-hint">Click the button to enter</p>
       </div>
-      <p class="power-hint">Click the button to enter</p>
     </div>
     <span class="power-corner power-corner--left" aria-hidden="true">SYS / 001</span>
     <span class="power-corner power-corner--right" aria-hidden="true">ZYRiL JASFER · UTS</span>
@@ -114,13 +719,15 @@
         </div>
       </div>
       <div class="hero-portrait reveal" data-delay="150">
-        <div class="id-rig" id="id-rig">
-          <div class="lanyard" aria-hidden="true">
-            <div class="lanyard-strap"></div>
-            <div class="lanyard-clip"><span></span></div>
-          </div>
-          <div class="portrait-frame" id="portrait-frame" title="Drag to swing your ID">
-            <img class="id-artwork" src="assets/zyril-portfolio-id.png" alt="Zyril Jasfer Maldiza's edited portfolio ID artwork" draggable="false">
+        <div class="id-auto-swing" id="id-auto-swing">
+          <div class="id-rig" id="id-rig">
+            <div class="lanyard" aria-hidden="true">
+              <div class="lanyard-strap"></div>
+              <div class="lanyard-clip"><span></span></div>
+            </div>
+            <div class="portrait-frame" id="portrait-frame" title="Drag to swing your ID">
+              <img class="id-artwork" src="assets/zyril-portfolio-id.png" alt="Zyril Jasfer Maldiza's edited portfolio ID artwork" draggable="false">
+            </div>
           </div>
         </div>
         <div class="portrait-caption">
@@ -186,22 +793,34 @@
           <h2>Who am <em>I?</em></h2>
         </div>
       </div>
-      <div class="identity-strip reveal">
-        <article>
-          <span>01</span>
-          <h2>Who am I?</h2>
-          <p>I am Zyril Jasfer Saturinas Maldiza, and people call me “Zy.” I am a first-year BS Information Technology student at Zamboanga Peninsula Polytechnic State University (ZPPSU). I was born in Zamboanga City and raised in Siocon, Zamboanga del Norte. I am an only child.</p>
+      <p class="reflection-question"><strong>How would I describe myself beyond my name, age, and physical appearance?</strong></p>
+      <div class="who-scrapbook reveal">
+        <figure class="scrapbook-photo scrapbook-photo--quote">
+          <img src="assets/who-am-i-quote.jpg" alt="Pink-highlighted inspirational quote about starting where you are and changing the ending.">
+          <figcaption>Words to remember</figcaption>
+        </figure>
+        <article class="scrapbook-note">
+          <p class="eyebrow">MY STORY / 2026</p>
+          <h3>Who am I?</h3>
+          <p>I am Zyril Jasfer Saturinas Maldiza, a BS Information Technology 1st Year student in Zamboanga Peninsula Polytechnic State University (ZPPSU). I was born in Zamboanga City and grew up in Siocon, Zamboanga del Norte. I'm 18 years old and will be 19 next year. I do like my style, I love my face and my body because I have the confident to show them that even I'm not tall or mascular but the important in life is you are accepting who we are as a person. What I love to do is I love cleaning, dancing, singing, listening music and watch bl series. I do love spending time with my friends and family. My personal values is Kindness, Curiosity, Faithful, Family and Integrity. By the way, I'm a Dancesport Athlete specialization in Latin America, I am so sad that my university doesn"t have that sport anymore but I'm still wanted to join in contest just to improve myself.</p>
         </article>
-        <article>
-          <span>02</span>
-          <h2>My values</h2>
-          <p class="fill-line">Kindness · Curiosity · Growth · Family · Integrity</p>
-        </article>
-        <article>
-          <span>03</span>
-          <h2>What I love</h2>
-          <p>I enjoy spending time with my family and friends and doing my hobbies, such as cleaning, singing, and dancing. I also love making friends. I am a Dancesport athlete specializing in Latin American dance. I love stars and the color blue.</p>
-        </article>
+        <figure class="scrapbook-photo scrapbook-photo--selfie">
+          <img src="assets/who-am-i-selfie.jpg" alt="Self-portrait of Zyril wearing glasses and a black shirt.">
+          <figcaption>A little moment of me</figcaption>
+        </figure>
+        <figure class="scrapbook-photo scrapbook-photo--dance">
+          <img src="assets/who-am-i-dancesport.jpg" alt="Two dancers performing at a dance competition on an indoor court.">
+          <figcaption>A moment on the dance floor</figcaption>
+        </figure>
+        <figure class="scrapbook-photo scrapbook-photo--outdoors">
+          <img src="assets/who-am-i-photo-01.jpg" alt="Zyril taking a selfie at a forested lookout.">
+          <figcaption>A moment at the lookout</figcaption>
+        </figure>
+        <figure class="scrapbook-photo scrapbook-photo--graduation">
+          <img src="assets/who-am-i-photo-02.jpg" alt="Zyril posing in a graduation cap and gown at a school event.">
+          <figcaption>A graduation memory</figcaption>
+        </figure>
+        <span class="scrapbook-sticker" aria-hidden="true">MY STORY</span>
       </div>
     </section>
 
@@ -213,13 +832,18 @@
           <h2>What <em>defines</em> me?</h2>
         </div>
       </div>
-      <div class="chapter-grid essay-grid">
+      <div class="philosophical-layout">
         <article class="reflection-card reveal essay-card" data-delay="100">
+          <p class="reflection-question"><strong>What philosophical perspective best reflects my understanding of myself, and why?</strong></p>
           <p>When someone asks who I am, the easiest answer is my name. But my name was given to me, while the person I am is shaped by what I experience, remember, and learn from. My personal philosophy is that I am defined by my experiences, my choices, and my willingness to keep growing.</p>
           <p>This relates to John Locke's idea that the mind at birth is like a blank slate, or <em>tabula rasa</em>, and that our knowledge comes from experience. I see this in life because the lessons we receive from family, school, friends, and even our mistakes influence how we think and act. I was not born already knowing who I would become. I am still learning that through what I go through.</p>
           <p>Locke also argued that personal identity depends on consciousness, particularly our ability to recognize past thoughts and actions as our own. My memories connect who I was before with who I am today. This means I should take responsibility for my past, including my mistakes. They are part of my story, but I can learn from them and choose to act better.</p>
           <p>Therefore, what defines me is not only my name or physical appearance. It is my awareness of myself, the experiences that shape me, and what I choose to learn from them. I am not a finished person, and every new experience helps me understand who I am and who I want to become.</p>
         </article>
+        <figure class="locke-portrait reveal" data-delay="180">
+          <img src="assets/john-locke.jpeg" alt="Portrait of English philosopher John Locke.">
+          <figcaption>John Locke · 1632–1704</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -231,13 +855,42 @@
           <h2>Me &amp; <em>society</em></h2>
         </div>
       </div>
-      <div class="chapter-grid essay-grid">
-        <article class="reflection-card reveal essay-card" data-delay="100">
+      <div class="sociological-scrapbook">
+        <div class="sociological-side sociological-side--left">
+          <figure class="scrapbook-photo-card reveal" data-delay="50">
+            <img src="assets/chapter-3-photo-01.jpg" alt="Zyril and a woman standing together at an awards ceremony.">
+            <figcaption>A proud moment together</figcaption>
+          </figure>
+          <figure class="scrapbook-photo-card reveal" data-delay="100">
+            <img src="assets/chapter-3-photo-02.jpg" alt="Zyril taking a selfie with two friends in school uniforms.">
+            <figcaption>A school memory with friends</figcaption>
+          </figure>
+          <figure class="scrapbook-photo-card reveal" data-delay="150">
+            <img src="assets/chapter-3-photo-03.jpg" alt="Zyril taking a beach selfie with two people.">
+            <figcaption>A day by the sea</figcaption>
+          </figure>
+        </div>
+        <article class="reflection-card reveal essay-card sociological-reflection" data-delay="100">
+          <p class="reflection-question"><strong>How have my interactions with other people shaped the person I am today?</strong></p>
           <p>When I think about who I am today, I realize that I did not become this person on my own. My mom and grandparents have been my teachers in life, and my friends, school, and community have also played a part in shaping how I think, act, and see myself.</p>
           <p>My mom and grandparents were the ones who guided me. From them, I learned how to show respect, take responsibility, and know right from wrong. They taught me not only through their words but also through their example. My friends taught me about trust, support, and handling disagreements. School helped me become more disciplined and work with others, while my community showed me the importance of cooperation and caring for people outside my own home.</p>
           <p>I can relate this to Charles Horton Cooley's "looking-glass self." It explains that we form a view of ourselves based on how we imagine others see and judge us. When I feel that my mom and grandparents are proud of me, I become more confident. When I think they are disappointed, I reflect on my actions and try to do better. However, what I imagine others think is not always true, so it should not completely decide who I am.</p>
           <p>My interactions with other people have shaped my values, behavior, and confidence. I carry the lessons of my mom and grandparents with me, but I also make my own choices. They helped build the foundation of who I am, and it is my responsibility to continue growing from it.</p>
         </article>
+        <div class="sociological-side sociological-side--right">
+          <figure class="scrapbook-photo-card reveal" data-delay="50">
+            <img src="assets/chapter-3-family.jpg" alt="Four people posing together at a welcome celebration.">
+            <figcaption>A celebration together</figcaption>
+          </figure>
+          <figure class="scrapbook-photo-card reveal" data-delay="100">
+            <img src="assets/chapter-3-photo-04.jpg" alt="Zyril posing with friends beneath an umbrella.">
+            <figcaption>Friends beneath an umbrella</figcaption>
+          </figure>
+          <figure class="scrapbook-photo-card reveal" data-delay="150">
+            <img src="assets/chapter-3-photo-05.jpg" alt="Zyril posing with a group of friends at night.">
+            <figcaption>A night out together</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -257,12 +910,13 @@
               <figcaption>Islam · family heritage</figcaption>
             </figure>
             <figure class="culture-image">
-              <img src="assets/cultural-christianity.png" alt="Interior of a crowded Christian church">
+              <img src="assets/cultural-christianity-family.jpg" alt="Three family members standing outside a Christian church at night">
               <figcaption>Christianity · family heritage</figcaption>
             </figure>
           </div>
         </div>
         <article class="reflection-card reveal culture-reflection" data-delay="100">
+          <p class="reflection-question"><strong>How has my culture influenced my beliefs, values, and understanding of myself?</strong></p>
           <p>My cultural identity is shaped by a family with two faiths. My mom is Christian, and my dad is Muslim. Because of this, I understand that people can have different beliefs and practices and still be connected as a family.</p>
           <p>Christianity and Islam are both part of my family background. Each has its own teachings, traditions, and ways of worship. Christians celebrate occasions such as Christmas and Easter, while Muslims observe Ramadan and celebrate Eid. Being close to these two backgrounds reminds me that differences should be understood and respected, not used to judge others.</p>
           <p>My culture has influenced my values, especially respect, open-mindedness, and understanding. It has taught me to listen before making judgments and to be careful about the beliefs of others. I also see that faith can encourage people to pray, be kind, help those in need, and strive to do what is right.</p>
@@ -282,6 +936,7 @@
       <div class="chapter-grid essay-grid">
         <article class="reflection-card reveal essay-card psychology-card" data-delay="100">
           <p class="psychology-kicker"><span></span> INNER SELF / REFLECTION</p>
+          <p class="reflection-question"><strong>What have I discovered about my personality, emotions, and behavior?</strong></p>
           <p>I have discovered that I am not really quiet when I am with people I know. I can be confident in expressing myself, but I am not totally self-confident. There are still times when I doubt myself.</p>
           <p>One of my strengths is that I can show confidence towards people, especially when I feel comfortable with them. My weakness is that I am scared of being mistreated and judged. This fear reminds me that even if I look confident, I can still feel unsure inside.</p>
           <p>My friends are important to me because I am comfortable sharing my challenges with them. Being able to open up helps me express what I feel instead of keeping everything to myself. It also shows me the value of having people I can trust.</p>
@@ -298,14 +953,51 @@
           <h2>Appreciating <em>who I am</em></h2>
         </div>
       </div>
-      <div class="chapter-grid essay-grid">
+      <div class="physical-scrapbook">
+        <div class="physical-scrapbook-side physical-scrapbook-side--left reveal" data-delay="50">
+          <figure class="scrapbook-photo-card">
+            <img src="assets/physical-self-01.jpg" alt="Selfie of Zyril wearing glasses and a black shirt.">
+            <figcaption>Snapshot 01</figcaption>
+          </figure>
+          <figure class="scrapbook-photo-card">
+            <img src="assets/physical-self-02.jpg" alt="Close-up selfie of Zyril wearing glasses and a black shirt.">
+            <figcaption>Snapshot 02</figcaption>
+          </figure>
+          <figure class="scrapbook-photo-card">
+            <img src="assets/physical-self-03.jpg" alt="Selfie of Zyril displayed on a laptop screen.">
+            <figcaption>Snapshot 03</figcaption>
+          </figure>
+          <figure class="scrapbook-photo-card">
+            <img src="assets/physical-self-04.jpg" alt="Selfie of Zyril wearing a white shirt outdoors.">
+            <figcaption>Snapshot 04</figcaption>
+          </figure>
+        </div>
         <article class="reflection-card reveal essay-card physical-essay" data-delay="100">
           <p class="physical-kicker"><span></span> BODY / SELF-ACCEPTANCE</p>
+          <p class="reflection-question"><strong>How has my perception of my physical self changed over time?</strong></p>
           <p>My physical self is part of my identity, but it is not the whole of who I am. Over time, I have become more aware of my appearance and of how the opinions of others can affect the way I see myself. There are times when I feel comfortable with how I look, and times when I feel unsure or compare myself with others.</p>
           <p>I am learning that people have different faces, bodies, skin tones, and features, and that no one has to look exactly like another person to have worth. What we see on social media can also be edited or show only a person's best angles, so it is not always fair to compare myself with it.</p>
           <p>Self-care is one way I can show respect for myself. This includes keeping myself clean, eating properly, getting enough rest, staying active, and wearing clothes that make me comfortable. Self-care is not only about looking good. It is also about looking after my health and feelings.</p>
           <p>Body positivity and self-acceptance do not mean that I must love everything about my appearance every day. For me, they mean treating myself with kindness even when I feel insecure. My perception of my physical self is still changing. I am learning to appreciate what my body allows me to do and to remember that <strong class="physical-highlight">my value is greater than my appearance.</strong></p>
         </article>
+        <div class="physical-scrapbook-side physical-scrapbook-side--right reveal" data-delay="150">
+          <figure class="scrapbook-photo-card">
+            <img src="assets/physical-self-05.jpg" alt="Self-portrait of Zyril in a black shirt indoors.">
+            <figcaption>Snapshot 05</figcaption>
+          </figure>
+          <figure class="scrapbook-photo-card">
+            <img src="assets/physical-self-06.jpg" alt="Close-up selfie of Zyril wearing a white shirt.">
+            <figcaption>Snapshot 06</figcaption>
+          </figure>
+          <figure class="scrapbook-photo-card">
+            <img src="assets/physical-self-07.jpg" alt="Selfie of Zyril wearing a black shirt in a cafe.">
+            <figcaption>Snapshot 07</figcaption>
+          </figure>
+          <figure class="scrapbook-photo-card">
+            <img src="assets/physical-self-08.jpg" alt="Sideways selfie of Zyril wearing a white shirt.">
+            <figcaption>Snapshot 08</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -317,14 +1009,27 @@
           <h2>Who am I <em>online?</em></h2>
         </div>
       </div>
-      <div class="digital-layout">
+      <div class="digital-scrapbook">
+        <figure class="scrapbook-photo-card digital-scrapbook-photo--left reveal" data-delay="50">
+          <img src="assets/digital-self-outdoors.jpg" alt="Person standing in a wooded creek area with a star sticker covering their face.">
+          <figcaption>A quiet moment outdoors</figcaption>
+        </figure>
         <article class="reflection-card reveal digital-reflection" data-delay="100">
           <p class="digital-kicker"><span></span> ONLINE / OFFLINE</p>
+          <p class="reflection-question"><strong>Does my online identity truly represent who I am? Why or why not?</strong></p>
           <p>Social media is one of the places where I can express myself, but what people see there is only a part of who I am. Online, I can choose which pictures, thoughts, and moments to share. I can also edit or delete things before others see them. In real life, my emotions and reactions are not always that easy to control.</p>
           <p>My online identity does not completely represent me. A happy post does not mean that I am always happy, and a confident picture does not mean that I never feel insecure. There are experiences, struggles, and parts of my personality that I may only share with people I trust. Still, what I post, like, and comment can reflect my interests, values, and behavior.</p>
           <p>Being a responsible digital citizen means treating people with respect even when I am behind a screen. I should think before posting or commenting, check information before sharing it, protect my personal details, and ask permission before posting private things about others. I should also avoid joining cyberbullying or spreading rumors.</p>
           <p>I have realized that my online self and real self are connected, even if they are not exactly the same. <strong class="digital-highlight">I do not need to show everything online to be genuine.</strong> What matters is that I stay honest, responsible, and respectful, whether I am talking to someone face to face or through a screen.</p>
         </article>
+        <figure class="scrapbook-photo-card digital-scrapbook-photo--right reveal" data-delay="150">
+          <img src="assets/digital-self-profile.jpg" alt="Screenshot of Zyril's social media profile page.">
+          <figcaption>My online profile</figcaption>
+        </figure>
+        <span class="digital-scrapbook-star digital-scrapbook-star--left-top" aria-hidden="true">✦</span>
+        <span class="digital-scrapbook-star digital-scrapbook-star--left-bottom" aria-hidden="true">★</span>
+        <span class="digital-scrapbook-star digital-scrapbook-star--right-top" aria-hidden="true">✧</span>
+        <span class="digital-scrapbook-star digital-scrapbook-star--right-bottom" aria-hidden="true">✦</span>
       </div>
     </section>
 
@@ -336,12 +1041,15 @@
           <h2>Who do I want to <em>become?</em></h2>
         </div>
       </div>
-      <figure class="future-vision-board reveal">
+      <article class="wide-reflection reveal">
+        <p class="reflection-question"><strong>What kind of person do I aspire to become, and what steps will I take to achieve my goals?</strong></p>
+        <p>I aspire to become a confident, responsible, and respectful person who is not easily held back by the fear of being judged. I want to be someone who stays true to my values, treats others kindly, and keeps learning from my experiences. I also hope to build a stable life where I can support my family and honor the lessons my mom and grandparents taught me.
+
+To achieve these goals, I will take realistic steps. First, I will study consistently, learn new skills, and gain experience through training or projects so I can find work that gives me purpose. Second, I will practice speaking up little by little to build my self-confidence. Third, I will take care of my body and emotions by getting enough rest, staying active, and talking to people I trust when things are hard. Finally, I will keep honest relationships, help my community, and be responsible both online and in real life. I know that growth takes time, but by taking one step at a time, I can become the person I want to be.</p>
+      </article>
+      <figure class="future-vision-board">
         <img src="assets/future-vision-board.png" alt="Vision board showing Zyril's career, education, family, financial, personal growth, lifestyle, and health goals with a development plan for years one through ten.">
       </figure>
-      <article class="wide-reflection reveal">
-        <p>Every dream starts with a small step. I will keep working hard, believing in myself, and never give up on becoming the person I want to be. My future is built by the choices I make today.</p>
-      </article>
     </section>
 
     <section class="chapter final-section section" id="final-reflection">
@@ -353,16 +1061,21 @@
         </div>
       </div>
       <article class="final-reflection reveal">
-        <p>The most important realization I have gained in this course is that I am more than my name, appearance, or what other people think of me. I am shaped by my experiences, relationships, culture, and choices. I have also realized that I do not need to be perfect or fully confident to have worth. I am still growing, and I am allowed to discover myself one step at a time.</p>
-        <p>The topic that influenced me the most is the Psychological Self because it made me look at my emotions, strengths, and weaknesses. I learned that I can be confident, especially with people I know, but I am not totally self-confident. I am also scared of being mistreated and judged. Understanding this helped me see that confidence and fear can exist in the same person.</p>
-        <p>At the beginning of the semester, I did not think deeply about the different parts of my identity. Now, I understand that who I am is connected to many things. My mom and grandparents taught me lessons that I carry with me. Having a Christian mom and a Muslim dad also reminds me to respect different beliefs. My friends, school, community, and online experiences are part of my story too.</p>
-        <p>One personal challenge that has helped me become more self-aware is my fear of judgment. It sometimes makes me doubt myself, but it also helps me understand what I need to work on. I am comfortable sharing my challenges with my friends, and this shows me that I do not have to keep everything to myself. I am learning that other people's opinions should not completely decide how I see myself.</p>
-        <p>In the future, I will use what I learned by thinking carefully before making decisions and asking whether my choices match my values. I will practice speaking up, take care of my physical and emotional health, and be responsible both online and in real life. I will also treat others with respect because everyone has experiences that shape who they are.</p>
-        <p>My journey toward self-understanding does not end with this course. There are still things I need to learn about myself. What matters is that I stay honest, accept my weaknesses, develop my strengths, and keep working toward becoming a better person.</p>
+        <p class="reflection-question"><strong>1. What is the most important realization I have gained about myself throughout this course?</strong></p>
+        <p>The most important realization I have gained about myself is that I am more than my name, my appearance, or what other people think of me. I am shaped by my experiences, my relationships, my culture, and the choices I make every day. I also realized that I do not need to be perfect or fully confident to have worth. Now I understand that growing slowly is still growing, and I am allowed to discover who I am one step at a time.</p>
+        <p class="reflection-question"><strong>2. Which topic in Understanding the Self has influenced me the most, and why?</strong></p>
+        <p>The topic that influenced me the most is the Psychological Self. It made me look closely at my emotions, strengths, and weaknesses, which I had not really done before. I learned that I can be confident when I am with people I know, but I am not totally self-confident, and I am scared of being mistreated and judged. Understanding this showed me that confidence and fear can exist in the same person. It also taught me that my emotions are not wrong, but I am responsible for how I express them.</p>
+        <p class="reflection-question"><strong>3. How has my understanding of myself changed from the beginning of the semester until now?</strong></p>
+        <p>At the beginning of the semester, I saw myself mostly through my name and the roles I had. Now I understand that who I am is connected to many things. My mom and my grandparents taught me lessons that I still carry, even though my grandparents have passed away. Having a Christian mom and a Muslim dad reminds me to respect different beliefs and to listen before judging. My friends, my school, my community, and even my online life are also part of my story. My understanding of myself is now wider, deeper, and more honest.</p>
+        <p class="reflection-question"><strong>4. What personal challenges have helped me grow and become more self-aware?</strong></p>
+        <p>One challenge that has helped me become more self-aware is my fear of being judged. It sometimes makes me doubt myself, but it also shows me what I need to work on. Losing my grandparents has been another difficult experience, and it made me value the lessons and time I had with them. I am also thankful that I can share my challenges with my friends, because it shows me that I do not have to keep everything inside. These experiences taught me that struggles do not make me weak. They help me understand myself better.</p>
+        <p class="reflection-question"><strong>5. How will I apply the lessons learned in Understanding the Self to my future decisions and personal development?</strong></p>
+        <p>I will apply what I learned by thinking carefully before making decisions and asking whether my choices match my values. I will practice speaking up little by little so that fear of judgment does not stop me from showing who I am. I will take care of my physical and emotional health by resting, staying active, and talking to people I trust. I will also be respectful and responsible both online and in real life, and I will treat others kindly because everyone is shaped by different experiences. Most importantly, I will keep learning from my mistakes and remember that my worth is not decided by other people's opinions.</p>
       </article>
     </section>
     <div class="chapter-stage-tools chapter-stage-tools--bottom" id="chapter-stage-tools-bottom" hidden>
       <button class="chapter-back" type="button">← Back to all chapters</button>
+      <button class="chapter-next" id="chapter-next" type="button">Next chapter →</button>
     </div>
     </div>
   </main>
