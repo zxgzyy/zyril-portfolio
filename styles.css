@@ -731,24 +731,17 @@ body::before {
   mask-image: linear-gradient(to bottom, black, transparent 78%);
 }
 .noise { opacity: .018; }
-.cursor-glow {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: .38;
-  background: radial-gradient(420px circle at var(--pointer-x, 50%) var(--pointer-y, 30%), rgba(37, 128, 214, .13), transparent 75%);
-}
 .cursor-reticle {
   position: fixed;
-  top: var(--pointer-y, -100px);
-  left: var(--pointer-x, -100px);
+  top: 0;
+  left: 0;
   z-index: 120;
   width: 24px;
   height: 24px;
   opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, -50%);
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
   transition: opacity .12s ease;
 }
 body.cursor-active,

@@ -406,10 +406,23 @@ portraitFrame.addEventListener("pointerup", finishIdDrag);
 portraitFrame.addEventListener("pointercancel", finishIdDrag);
 
 if (window.matchMedia("(pointer: fine)").matches) {
+  const cursorReticle = document.querySelector(".cursor-reticle");
+  let cursorFrame = 0;
+  let cursorX = 0;
+  let cursorY = 0;
+
   window.addEventListener("pointermove", (event) => {
-    document.body.classList.add("cursor-active");
-    document.documentElement.style.setProperty("--pointer-x", `${event.clientX}px`);
-    document.documentElement.style.setProperty("--pointer-y", `${event.clientY}px`);
+    cursorX = event.clientX;
+    cursorY = event.clientY;
+    if (!document.body.classList.contains("cursor-active")) {
+      document.body.classList.add("cursor-active");
+    }
+    if (cursorFrame) return;
+
+    cursorFrame = window.requestAnimationFrame(() => {
+      cursorReticle.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%)`;
+      cursorFrame = 0;
+    });
   }, { passive: true });
 
   portraitFrame.addEventListener("mousemove", (event) => {
